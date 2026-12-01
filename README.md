@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-3790-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.11.26-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-3826-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.01-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -24,6 +24,82 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking`
 
 ---
+### 2026-12-01
+* `serving` `disaggregation` `sparse` [IndexServe: Disaggregating the Indexer as a Service for Efficient Sparse-Attention LLM Serving](http://arxiv.org/abs/2611.41127v1)
+  > **TL;DR**: Addresses indexer memory bottlenecks in sparse-attention LLM serving by disaggregating the indexer into a shared service that pools resources. Utilizes direct device communication and dynamic scheduling for efficiency. Improves peak throughput by 2.46-10.35× over vLLM, SGLang, and ECHO on real hardware with long-context models.
+* `serving` `disaggregation` `hardware` [AdaptShift: Reducing GPU Energy in LLM Serving under Changing Loads and Variable Clock Transition Delays](http://arxiv.org/abs/2611.41045v1)
+  > **TL;DR**: Reduces GPU energy consumption in LLM serving with variable workloads and latency SLOs. Introduces Adaptshift, an iteration-level frequency controller using latency prediction and selection mechanisms. Achieves up to 40.2% energy saving and 1.67× higher token per joule than default settings.
+* `offline` `MoE` `offloading` [Activation-Aware Balancing of Fused CPU and GPU Expert Execution for Offline MoE Inference](http://arxiv.org/abs/2611.40668v1)
+  > **TL;DR**: HeteroMoE optimizes offline MoE inference by scheduling experts between CPU and GPU using activation patterns and a roofline cost model, improving throughput by 1.45-4.40× on H100 servers.
+* `kernel` [Understanding the Impact of Tolerance Threshold in Automated GPU Kernel Optimization](http://arxiv.org/abs/2611.40607v1)
+  > **TL;DR**: Investigates how tolerance thresholds for GPU kernel optimizations affect model inference behavior. By testing 1,160 optimized kernels in 13 models and controlled perturbations, finds that passing kernel tests can cause severe accuracy drops (e.g., Gemma-4-4B on MMLU falls from 67.0% to 5.5%).
+* `serving` `storage` `kernel` [KVSeal: Serving Long-Context LLMs with Losslessly Compressed KV Caches](http://arxiv.org/abs/2611.40469v1)
+  > **TL;DR**: Addresses the high storage and access cost of the KV cache in long-context LLM serving. Proposes KVSeal, using lossless compression with fixed-length codes and independent page management. Achieves 1.3x KV compression and 1.19x end-to-end decode speedup.
+* `serving` `storage` `kernel` [PrefixChain: Compact Prefix Caching for Hybrid LLMs](http://arxiv.org/abs/2611.40264v1)
+  > **TL;DR**: Addresses the bottleneck in prefix caching for hybrid LLMs due to large recurrent state checkpoints. Introduces PrefixChain, which organizes state checkpoints into anchor I-states and residual P-states, enabling pipelined encoding and fused-kernel reconstruction. Reduces checkpoint storage by up to 55.7 × and TTFT by 5.03 × over SOTA systems.
+* `serving` `offloading` `networking` [AstraLLM: Serving Multi-Turn LLM Sessions Across Orbital Data-Center Satellites](http://arxiv.org/abs/2611.40049v1)
+  > **TL;DR**: Addresses serving multi-turn LLMs in orbital data centers where satellite drift disrupts KV cache reuse. Introduces AstraLLM, a scheduler that jointly selects serving satellites and KV-cache actions via congestion pricing, reducing mean TTFT by 2.5x in simulations.
+* `serving` `offloading` [SplitVerify: CPU-GPU Speculative Verification for Exact Long-Context Decoding](http://arxiv.org/abs/2611.39543v1)
+  > **TL;DR**: Addresses PCIe bottleneck in long-context decoding with offloaded KV cache. Proposes SplitVerify, partitioning attention computation between CPU and GPU during speculative verification to reuse KV blocks efficiently. Achieves up to 4.3× higher throughput than TriForce on 128K-token contexts.
+* `serving` [FastDC: Efficient Execution of Hallucination Detection and Correction for Large Language Models](http://arxiv.org/abs/2611.39311v1)
+  > **TL;DR**: Proposes FastDC, an inference serving system for efficient hallucination detection and correction pipelines in LLMs. It shares model computation for identical prefixes during detection and uses speculative candidate verification in correction, with overlapping and separation techniques. Achieves 1.55x throughput speedup and 36.2% less GPU time for short answers.
+* `training` `networking` `quantization` [A Link Budget for Learning: What Multi Datacenter Training Needs from Long Haul Fiber](http://arxiv.org/abs/2611.39038v1)
+  > **TL;DR**: Investigates communication requirements for multi-datacenter training over long-haul fiber. Proposes link budget analysis via simulation, showing 5-bit quantization per update boosts update rate by 3x at 1000 km and relaxed availability adds 6% throughput.
+* `edge` `serving` [SmartIntent: A Serverless Edge Intelligence Architecture with Local LLMs for Building Automation](http://arxiv.org/abs/2611.38743v1)
+  > **TL;DR**: Proposes a serverless edge architecture (SmartIntent) for LLM intent services in building automation. Combines local LLMs with LoRA adaptation and deterministic pre-dispatch checks. Achieves 5.2-18.4% baseline-adjusted run-level energy reduction for Qwen3.5-4B-LoRA model.
+* `serving` [AdaTree: Serving-Aware Adaptive Tree Construction for Speculative Decoding](http://arxiv.org/abs/2611.38572v1)
+  > **TL;DR**: Dynamically adapts tree configurations for speculative decoding in LLM serving under varying conditions (request rate, per-request characteristics). AdaTree predicts execution time and acceptance length using decision trees to select configurations maximizing efficiency, outperforming static tree and chain-based baselines.
+* `RAG` `serving` [Where Should the Vectors Live? Locality-Aware Retrieval for RAG on Geo-Distributed SQL](http://arxiv.org/abs/2611.38297v1)
+  > **TL;DR**: Optimizes vector retrieval in geo-distributed RAG systems by proposing LARR, a locality-aware router that searches home partitions first and conditionally fans out. Achieves comparable hit@10 (70.7% vs. 70.5%) at 5.9x lower mean latency compared to cross-region fan-out.
+
+### 2026-12-01
+* `training` `RL` [Different Parallelism, Same Bits: Bitwise-Consistent LLM Reinforcement Learning with Unimatch](http://arxiv.org/abs/2611.37869v1)
+  > **TL;DR**: Addresses training-inference mismatch in parallel LLM RL training caused by non-associative floating-point additions. Proposes Unimatch with structural elimination (compute complete outputs per GPU) and arithmetic elimination (use integer addition) for associative reductions. Achieves bitwise consistency with 0.98-1.04x step time of unmodified engines.
+* `serving` [ServeCast: Predicting LLM Serving Throughput and Latency Across Models from Microbenchmarks](http://arxiv.org/abs/2611.37708v1)
+  > **TL;DR**: ServeCast predicts LLM serving throughput and latency without per-model-GPU benchmarks by using a microbenchmark-calibrated model transferable across models. It achieves 6.4% MAPE for mean request throughput, outperforming Vidur (8.9%).
+* `training` [Anatomy of a Data Pipeline in Deep Learning Training](http://arxiv.org/abs/2611.37532v1)
+  > **TL;DR**: Characterizes bottlenecks in DL training data pipelines via empirical study across four domains. Finds storage is not the bottleneck (≤7% per-batch latency); bottlenecks vary (e.g., NLP compute-bound, Medical decoding up to 83%). Reports inefficiencies like dataloaders increasing CPU memory by 137 GiB.
+* `serving` `offloading` `kernel` [GPUFREELINSCALELLM: Architecting Memory Hierarchy for Scalable LLM Inference on SIMD Multicores](http://arxiv.org/abs/2611.37426v1)
+  > **TL;DR**: Addresses memory bottlenecks in SIMD multicore LLM inference by proposing LinScaleLLM, a memory hierarchy with latency-aware prefetching (D12/K1) and scaled memory-controller resources. Achieves 3.3% L2 demand-miss rate and 127.55x speedup on 64 cores for MVM kernels.
+* `training` `sparse` `scaling` [BudgetGT: Distributed Full-Graph Transformer on Large Graphs with Budgeted Attention and Memory](http://arxiv.org/abs/2611.37397v1)
+  > **TL;DR**: Addresses distributed training inefficiencies for Graph Transformers on large graphs. Uses budgeted attention (local + random-walk) with adaptive probe-guided control and memory-aware cost-based planning. Achieves 2.2–5.6× faster training per epoch and up to 10× less GPU memory usage while maintaining accuracy.
+* `training` `RL` `agentic` [Pacemaker: Keeping Training Fed in Long-Horizon Agentic RL via Progress-Driven Training-Rollout Co-Orchestration](http://arxiv.org/abs/2611.37166v1)
+  > **TL;DR**: Addresses training inefficiencies in long-horizon agentic RL due to stragglers and staggered group completions. Proposes Pacemaker, a framework co-orchestrating training and rollout via dynamic admission and spatio-temporal scheduling. Achieves 1.30–1.84× end-to-end throughput speedups without convergence degradation.
+* `training` `LoRA` `RL` [FedRCA: Rank-Conjugate Adaptation for Heterogeneous-Rank Federated LoRA](http://arxiv.org/abs/2611.37101v1)
+  > **TL;DR**: Addresses heterogeneous LoRA ranks disrupting federated averaging by proposing FedRCA, which uses spectral anchors to enforce a common function-space origin. Achieves consistent accuracy gains across models/datasets without extra training passes.
+* `serving` `agentic` [Presage: Server-Aware Configuration and Predictive Scheduling for LLM Agent Serving](http://arxiv.org/abs/2611.36851v1)
+  > **TL;DR**: Proposes Presage for low-latency LLM agent serving via server-aware configuration selection and predictive scheduling of dependent stages. Uses quality/latency Pareto sampling and GPU allocation based on demand forecasts. Reduces average end-to-end latency by 10.4-97.1% and improves answer quality by 3.1-80.3%.
+* `serving` `quantization` `kernel` [Accelerating Token-and-Duration Transducer ASR Inference: A Production Case Study of Parakeet TDT 0.6B](http://arxiv.org/abs/2611.36848v1)
+  > **TL;DR**: Optimizes GPU inference for Token-and-Duration Transducer ASR models. Combines FP8 encoding, persistent decoding kernels and front-end/encoding overlap to boost efficiency. Achieves 14× throughput increase and 8.9× lower energy versus TensorRT baselines.
+* `serving` `disaggregation` [Mind the Gap: Minimizing Bubbles in Pipeline-Parallel LLM Serving](http://arxiv.org/abs/2611.36722v1)
+  > **TL;DR**: Addresses pipeline bubbles reducing throughput in LLM serving. Co-optimizes partitioning, chunking, speculative draft, and admission controls under latency constraints in disaggregated serving. Improves token throughput by 17.5% on average over state-of-the-art systems.
+* `serving` `sparse` `multi-modal` [EviCastKV: Query-Conditioned Multimodal KV Cache Compression](http://arxiv.org/abs/2611.36649v1)
+  > **TL;DR**: Proposes EviCastKV, a training-free KV cache compression method using query-conditioned exact retention and shared-source quantization for multimodal models. At 40 MiB, it improves COCO CIDEr by 3.64 points and reduces request time by 19.65%.
+* `training` `scaling` [Memory-Aware Scheduling of Large Task Graphs](http://arxiv.org/abs/2611.36304v1)
+  > **TL;DR**: Addresses memory-aware task graph scheduling for training systems under memory constraints. Proposes a polynomial-time adaptive scheduling algorithm with memory consumption tracking. Achieves up to 1.10x training speedup over MindSpore with up to 18% memory reduction for large language models.
+* `serving` `agentic` [Barter: Trading KV Retention for Workflow Progress in Tool-Interleaved LLM Serving](http://arxiv.org/abs/2611.36233v1)
+  > **TL;DR**: Addresses delays in job completion time for tool-interleaved LLM workflows by balancing KV retention and recomputation costs. Barter jointly schedules requests and reclaims KV states during tool waits, using context and histories. Reduces P90 JCT by 3.8-19.5% over baselines in trace-driven evaluations.
+* `training` `scaling` [Chase: Arbitrage-Aware Scheduling for Geo-Distributed AI Infrastructure](http://arxiv.org/abs/2611.36086v1)
+  > **TL;DR**: Reduces energy costs for geo-distributed AI training by scheduling jobs across regions based on electricity price arbitrage. Combines long-term price forecasts with near-real-time refinements. Achieves 27-35% cost savings on volatile markets.
+* `serving` [Asymmetric Speculative Decoding: Unlocking In-Context Learning in Draft Models](http://arxiv.org/abs/2611.34010v2)
+  > **TL;DR**: Addresses high rejection rates in speculative decoding that reduce inference speedup. Proposes Asymmetric Speculative Decoding (AsymSpec), decoupling draft and target prompts with task examples to enhance in-context learning. Achieves 2.29× to 4.95× speedup over autoregressive decoding across reasoning and generation tasks.
+* `serving` `disaggregation` `agentic` [TokenSimV3: Full-Stack Simulation for Agentic LLM Serving and Hardware-Software Co-Design](http://arxiv.org/abs/2611.35704v1)
+  > **TL;DR**: Proposes TokenSimV3, a full-stack simulator for multi-node agentic LLM serving. It models distributed communication, multi-tier KV cache, and uses sparse measurements with scaling laws for extrapolation. Predicts throughput within 7.1%-9.9% error and runs 57x faster than existing simulators.
+* `serving` `networking` `scaling` [AsterMind V1: Exploring Space Intelligence](http://arxiv.org/abs/2611.35599v1)
+  > **TL;DR**: Addresses challenges in orbital LLM serving by developing AsterMind, a simulation framework that models orbital dynamics, computation, and communication for end-to-end serving evaluation. Enables quantitative comparisons of communication systems, payloads, and constellation designs under geo-temporal workloads.
+* `serving` `kernel` `hardware` [Tree Speculative Decoding with In-Call KV Repair on a Commercial Static-Graph NPU](http://arxiv.org/abs/2611.35587v1)
+  > **TL;DR**: Enables tree speculative decoding on static-graph NPUs via in-call KV repair using fixed 32-row calls, per-token rotary tables, and exact-watermark rescoring. Boosts throughput by 12.2% on Qwen3-4B and cuts energy per token by 10% over linear baselines.
+* `training` `quantization` `storage` [SpecZip: Efficient Speculative Drafter Training on Compressed Hidden-State Caches](http://arxiv.org/abs/2611.35534v1)
+  > **TL;DR**: Addresses excessive storage (34-55 TB) for offline training of speculative drafter models via cache compression. SpecZip uses PCA-RWF to compress hidden-state caches to 2.2-3.4 TB and projects removed components to avoid train-serve mismatch. Achieves 16x compression, 99-101% acceptance length retention, and 1.95-3.25x higher training throughput.
+* `serving` `LoRA` [How Are Multi-Adapter LLM Serving Systems Evaluated? An Empirical Study of Baselines, Workloads and Artifacts in 62 Multi-LoRA Serving Papers](http://arxiv.org/abs/2611.35270v1)
+  > **TL;DR**: Empirical study of 62 multi-LoRA serving papers' evaluation methods. Finds baselines inconsistently implemented (vLLM varies in 5 ways), throughput gains 0.01-57.9 X uncomparable, median workload 20 adapters, and no public traces with adapter identifiers.
+* `serving` `agentic` [When, Which, and What to Fork: The Launch-Policy Design Space for LLM Agents](http://arxiv.org/abs/2611.35172v1)
+  > **TL;DR**: Addresses KV-cache exhaustion in stateful LLM agent inference by proposing a leader-follower launch policy that paces admission, publishes milestones as checkpoints, and forks followers. For 64-agent batches, reduces completion time by 20% and improves solves per lane-hour by 1.36x.
+* `training` `scaling` [SOMA: Transactional Migration of Live Python Sessions Across Heterogeneous Runtimes](http://arxiv.org/abs/2611.35142v1)
+  > **TL;DR**: Addresses cost inefficiency in stateful Python training workloads due to static resource binding. Introduces SOMA for live session migration across runtimes via transactional capsules. Achieves up to 70% cost reduction per phase and 90% GPU utilization under sharing.
+* `agentic` `scaling` `storage` [Ambar: Memory Management for Agentic AI Sandboxes at Scale](http://arxiv.org/abs/2611.35212v1)
+  > **TL;DR**: Addresses memory inefficiency in agentic AI sandboxes caused by idle period memory stranding. Proposes Ambar, a memory manager that predicts idle times and uses tiering/compression with snapshots, hot-page tracking, and hardware offloading. Increases agents per server by 5.9x and CPU utilization by 5.0x with ≤6.3% P99 latency increase.
+
 ### 2026-11-26
 * `serving` `disaggregation` `quantization` [PipeAxes: Decoupling Compute and Communication Granularities for Pipeline-Parallel LLM Serving](http://arxiv.org/abs/2611.34615v1)
   > **TL;DR**: Proposes PipeAxes for pipeline-parallel LLM serving, decoupling compute and communication granularities by running prefills in slices to interleave decodes, with INT4 compression and adaptive scheduling. Achieved reduced p95 time to first token from 129.8s to 512ms in a mixed workload.
