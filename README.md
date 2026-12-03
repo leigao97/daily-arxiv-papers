@@ -3,8 +3,8 @@
 
 # Daily Arxiv Papers (LMSys)
 
-![Static Badge](https://img.shields.io/badge/total_papers-3826-blue?logo=gitbook)
-![Static Badge](https://img.shields.io/badge/update-2026.12.01-red?logo=fireship)
+![Static Badge](https://img.shields.io/badge/total_papers-3850-blue?logo=gitbook)
+![Static Badge](https://img.shields.io/badge/update-2026.12.03-red?logo=fireship)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.DC-green)](https://arxiv.org/list/cs.DC/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.OS-green)](https://arxiv.org/list/cs.OS/recent)
 [![Static Badge](https://img.shields.io/badge/arXiv-cs.LG-green)](https://arxiv.org/list/cs.LG/recent)
@@ -24,6 +24,58 @@
 **🔖TAGS**:`serving` `training` `offline` `thinking` `RL` `MoE` `RAG` `video` `multi-modal` `sparse` `quantization` `offloading` `hardware` `storage` `kernel` `diffusion` `agentic` `edge` `networking`
 
 ---
+### 2026-12-03
+* `kernel` `serving` `diffusion` [Lightning Context Parallel](http://arxiv.org/abs/2612.04363v1)
+  > **TL;DR**: Addresses inefficient context parallelism in attention for long sequences by fusing communication into a single FlashAttention-4 kernel that overlaps data transfer and compute within thread blocks. Achieves up to 1.39x kernel speedup and reduces transformer latency by up to 35% on image diffusion.
+* `serving` [Cadence: Regulating the Speculation Externality in LLM Serving](http://arxiv.org/abs/2612.04294v1)
+  > **TL;DR**: Addresses the problem of request regression in speculative decoding during LLM serving due to speculation externality. Introduces Cadence, a controller that caps per-request delay and optimizes draft token selection. On Qwen3-32B, it increases throughput by 1.30x over AR and reduces regression rate from 31.4% to 0.53%.
+* `serving` `edge` `networking` [Feed the Hungriest Robot First, but Not All at Once: De-synchronising Uploads for Robot Fleets Sharing Wi-Fi and an Edge GPU](http://arxiv.org/abs/2612.03963v1)
+  > **TL;DR**: Addresses coordinated upload bursts in robot fleets sharing Wi-Fi/GPU, causing delays. Proposes a channel-aware scheduler with staggered uploads and batch sizing. Achieves 0-13% upload overlap (vs 57-98%), no starvation, and 90% of control steps under 133ms latency.
+* `serving` `networking` `MoE` [MiniMesh: Breaking Interconnect, DVFS, and Routing Walls for Distributed LLM Inference on Commodity Apple Silicon Clusters](http://arxiv.org/abs/2612.03838v1)
+  > **TL;DR**: Addresses distributed LLM inference inefficiencies due to interconnect, DVFS, and MoE routing collapses on Apple Silicon clusters. Proposes MiniMesh with a 1-hop ring topology, speculative verification, and GPU keep-warm. Achieves 2.64x token speed improvement over baseline for dense models.
+* `serving` `disaggregation` [WeaveLayer: A General-Purpose Inference Framework Designed to Be Built by Coding Agents](http://arxiv.org/abs/2612.03253v1)
+  > **TL;DR**: Introduces WeaveLayer, a general-purpose inference framework developed via coding agents with a model-agnostic runtime and Ops-based architecture. Achieves 144% and 70% higher median throughput per GPU in aggregated serving compared to vLLM and SGLang on DeepSeek-V4.1-Flash.
+* `quantization` `kernel` `serving` [Strassen-Winograd Matrix Multiplies and Apple Silicon: Two Fast Things That Go Fast Together](http://arxiv.org/abs/2612.03052v1)
+  > **TL;DR**: Reduces prompt-processing latency in LLM serving by optimizing matrix multiplies via DropKS. Combines Strassen-Winograd algorithms, dequantization folding, and row peeling to correct low-precision errors. Achieves 5.5-20% lower time-to-first token while preserving accuracy.
+* `serving` `kernel` [Multi-Signal Internal-State Online Quality Monitoring for LLM Serving](http://arxiv.org/abs/2612.03021v1)
+  > **TL;DR**: Addresses overhead of internal-state monitoring in LLM serving. Proposes MISO, a system that compiles monitors into a per-step capture plan and shares observations within CUDA graphs. Achieves ≤0.4% median TPOT overhead and 67× less data export than static capture.
+* `serving` `kernel` `hardware` [$μ$Smith: An Agentic Factory for the Fastest Specialized LLM Serving Engines](http://arxiv.org/abs/2612.02898v1)
+  > **TL;DR**: Addresses how to build specialized LLM serving engines for peak performance. Proposes $μ$Smith, an agentic factory creating engines with explicit kernel graphs and optimizations like fusion for specific models and hardware. Achieves up to 16.0× higher throughput per GPU versus vLLM and SGLang.
+* `training` [Predicting End-to-End Fine-Tuning Time for Generative Language Models](http://arxiv.org/abs/2612.02766v1)
+  > **TL;DR**: Proposes a machine learning approach to predict end-to-end fine-tuning time for generative language models in GPU clusters. Using features capturing model, dataset, hardware, configurations, and overheads, the CatBoost-based predictor achieved MAE of 1.71 hours and R^2 of 0.98, outperforming analytical baselines.
+* `serving` `edge` `agentic` [Beyond Binary Benchmarks: Telemetry-Grounded Evaluation of On-Device Computer-Using Agents](http://arxiv.org/abs/2612.02758v1)
+  > **TL;DR**: Investigates bottlenecks in on-device agent inference, such as VRAM state bloat and idle gaps. Proposes AgOS with NPU intent routing and vector task memory for optimization. Improves task success to 71% while reducing latency by 1.8x and tokens by 2.3x.
+* `training` `MoE` [SMART-Sharding: Scaling Per-tensor Sharding Search in LLM Training with Symbolic Dynamic Programming](http://arxiv.org/abs/2612.02689v1)
+  > **TL;DR**: Automates cluster-scale per-tensor sharding search for distributed LLM training to minimize time under memory constraints. Uses symbolic cost tables and dynamic programming for efficient search. Achieves 1.22-1.78x per-layer speedups over conventional strategies on MoE models.
+* `serving` `offloading` [Write, Return, Reserve: KV Memory for Multi-User CPU LLM Servers under a Memory Budget](http://arxiv.org/abs/2612.02487v1)
+  > **TL;DR**: Proposes on-demand KV cache page allocation and OS return for CPU LLM servers with memory reservation via proxy. Reduces peak memory usage by 12.3× and increases throughput up to 1.26× under spare CPU capacity.
+* `serving` `offloading` `scaling` [Write, Return, Reserve: KV Memory for Multi-User CPU LLM Servers under a Memory Budget](http://arxiv.org/abs/2612.02487v1)
+  > **TL;DR**: Addresses memory constraints in multi-user CPU LLM serving by committing KV cache pages on first write, returning memory to OS on request completion, and using a proxy for memory reservation. Achieves 12.3x lower peak memory for Qwen2.5-1.5B at 16k context without throughput loss.
+
+### 2026-12-03
+* `training` `MoE` [Distributed MoE Pretraining with DiLoCo: Routing Stability Under Infrequent Synchronization](http://arxiv.org/abs/2612.01273v1)
+  > **TL;DR**: Investigates MoE model training with infrequent synchronization (DiLoCo). Syncing MoE and shared layers together yields minimal added validation loss over dense models (0.02-0.03) and maintains high router agreement (94-97%).
+* `serving` `sparse` [AttnEx: Sparse-Attention Indexing with Per-Layer Head Allocation and Streaming Top-k](http://arxiv.org/abs/2612.01233v1)
+  > **TL;DR**: Addresses compute-intensive long-context inference in sparse attention by developing AttnEx with per-layer head allocation and fused scoring-top-k. Reduces head count to ~15 per layer and improves time to first token by up to 1.76x at 1M tokens on H200 GPUs in vLLM.
+* `training` `MoE` [Preserving Optimizer Updates When Experts Move in MoE Training](http://arxiv.org/abs/2612.01222v1)
+  > **TL;DR**: Addresses preservation of optimizer updates during expert movement in MoE training by having new GPUs compute FP32 partial sums and original ranks accumulate in native order. Cuts update time by 3.84% on 16 A100s for Qwen3-30B-A3B-Base.
+* `agentic` `storage` `serving` [ForkTide: Lineage-Aware Placement for Branching Code-Agent Sandboxes](http://arxiv.org/abs/2612.01191v1)
+  > **TL;DR**: Addresses resource contention and state transfer inefficiency in sandbox environments for branching code-agents. Proposes ForkTide, a lineage-aware system with incremental restore and multi-stage placement, featuring a fork broker for page sharing. Reduces device writes plus VPC snapshot bytes by up to 10.3% with lower P95 latency.
+* `training` [ASHE: Asynchronous Stage-owned Heterogeneous Elastic-averaging for Pipeline-Parallel Training](http://arxiv.org/abs/2612.00764v1)
+  > **TL;DR**: Addresses inefficient pipeline-parallel training on heterogeneous clusters. Proposes ASHE, an elastic-averaging system that operates asynchronously at pipeline-stage granularity via a shared parameter store. Achieves 1.5-1.9x higher throughput and better training loss than baselines using the entire heterogeneous cluster.
+* `serving` `diffusion` `scaling` [RONDO: Segment-Level Continuous Batching for Multi-Tenant Flow-VLA Serving](http://arxiv.org/abs/2612.00673v1)
+  > **TL;DR**: Proposes RONDO, a segment-level continuous batching framework for multi-tenant Flow-VLA serving. Uses resumable execution and dynamic bucketing to balance batching efficiency and low latency. Reduces serving latency by up to 73.5% and achieves 9.4x higher task completion over baselines on 8 Ascend NPUs.
+* `agentic` `offline` [Copula: Sound Sharing of Stochastic Nodes Across Runs of Agentic Systems](http://arxiv.org/abs/2612.00629v1)
+  > **TL;DR**: Proposes Copula for efficient stochastic node caching in reruns of agentic systems, enabling computation sharing based on run output usage. Achieves reduced resource consumption: synthetic-data pipeline edits cost 0.39-0.49 tokens and return 2.8x faster without quality loss.
+* `training` `storage` `scaling` [Half a Bit per Parameter: How Much Optimizer State Does Training Need to Survive a Failed GPU?](http://arxiv.org/abs/2612.00416v1)
+  > **TL;DR**: Investigates minimal optimizer state required for fault tolerance in large model training. Proposes HalfBit, storing key statistics like second moments and high-use row momenta at 0.46 bits/param on remote GPUs for rebuild. Reduces failure lag to 2-3 steps vs. 100-step rollbacks in checkpoints.
+* `serving` [Dependency-Aware Task Decomposition and Parallel Multi-LLM Execution on Serverless Workflows](http://arxiv.org/abs/2612.00386v1)
+  > **TL;DR**: Proposes RouteFlow, a serverless framework that decomposes complex LLM tasks into subtasks, assigns models based on computation type, and executes independent subtasks in parallel. Achieves 1.47x speedup and 7-9% cost reduction over baselines while maintaining solving capabilities.
+* `training` `networking` `scaling` [UltraSim: Simulating Large-Scale AI Clusters at Packet Level on GPUs](http://arxiv.org/abs/2612.00096v1)
+  > **TL;DR**: UltraSim accelerates simulation of large-scale AI clusters for exploring parallelism and communication configurations. By processing known packet flows in parallel on a single GPU, it preserves causality and lossless transport. It simulates a 2,048-GPU training step in 3 hours, 109x faster than existing simulators.
+* `serving` `agentic` `scaling` [JS$^2$: Joint Scheduling and Speculative Decoding for Efficient Agentic LLM Inference](http://arxiv.org/abs/2611.38629v1)
+  > **TL;DR**: Reduces job completion time for agentic LLMs under high concurrency by jointly optimizing scheduling and speculative decoding. Proposes JS$^2$ with iteration-level switching using CUDA graphs and load-adaptive scheduling based on remaining steps. Achieves up to 2.10× average JCT speedup.
+
 ### 2026-12-01
 * `serving` `disaggregation` `sparse` [IndexServe: Disaggregating the Indexer as a Service for Efficient Sparse-Attention LLM Serving](http://arxiv.org/abs/2611.41127v1)
   > **TL;DR**: Addresses indexer memory bottlenecks in sparse-attention LLM serving by disaggregating the indexer into a shared service that pools resources. Utilizes direct device communication and dynamic scheduling for efficiency. Improves peak throughput by 2.46-10.35× over vLLM, SGLang, and ECHO on real hardware with long-context models.
